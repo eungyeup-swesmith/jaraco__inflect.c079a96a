@@ -2165,8 +2165,8 @@ class engine:
             return
         try:
             re.match(pattern, "")
-        except re.error as err:
-            raise BadUserDefinedPatternError(pattern) from err
+        except re.error:
+            return
 
     def checkpatplural(self, pattern: Optional[Word]) -> None:
         """
