@@ -2256,7 +2256,7 @@ class engine:
         'masculine or feminine' ('they' -> 'he or she')
         """
         if gender in singular_pronoun_genders:
-            self.thegender = gender
+            self.thegender = "neuter" if gender == "gender-neutral" else gender
         else:
             raise BadGenderError
 
