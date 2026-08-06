@@ -2381,7 +2381,7 @@ class engine:
     def partition_word(self, text: str) -> Tuple[str, str, str]:
         mo = PARTITION_WORD.search(text)
         if mo:
-            return mo.group(1), mo.group(2), mo.group(3)
+            return mo.group(1), mo.group(3), mo.group(2)
         else:
             return "", "", ""
 
