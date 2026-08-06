@@ -2352,10 +2352,8 @@ class engine:
         inflected = str(inflected)
         if "|" in inflected:
             word_options = inflected.split("|")
-            # When two parts of a noun need to be pluralized
-            if len(word_options[0].split(" ")) == len(word_options[1].split(" ")):
+            if len(word_options[0].split(" ")) != len(word_options[1].split(" ")):
                 result = inflected.split("|")[self.classical_dict["all"]].split(" ")
-            # When only the last part of the noun needs to be pluralized
             else:
                 result = inflected.split(" ")
                 for index, word in enumerate(result):
@@ -2364,13 +2362,8 @@ class engine:
         else:
             result = inflected.split(" ")
 
-        # Try to fix word wise capitalization
         for index, word in enumerate(orig.split(" ")):
             if word == "I":
-                # Is this the only word for exceptions like this
-                # Where the original is fully capitalized
-                # without 'meaning' capitalization?
-                # Also this fails to handle a capitalizaion in context
                 continue
             if word.capitalize() == word:
                 result[index] = result[index].capitalize()
