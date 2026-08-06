@@ -2217,7 +2217,7 @@ class engine:
 
         for k, v in kwargs.items():
             if k in def_classical:
-                self.classical_dict[k] = v
+                self.classical_dict[k] = not v
             else:
                 raise UnknownClassicalModeError
 
