@@ -3798,7 +3798,7 @@ class engine:
     @staticmethod
     def _sub_ord(val):
         new = ordinal_suff.sub(lambda match: ordinal[match.group(1)], val)
-        return new + "th" * (new == val)
+        return new + "th" * (new != val)
 
     @classmethod
     def _chunk_num(cls, num, decimal, group):
