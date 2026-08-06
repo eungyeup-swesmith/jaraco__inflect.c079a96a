@@ -2518,7 +2518,7 @@ class engine:
         False - otherwise
 
         """
-        return self._plequal(word1, word2, self.plural_noun)
+        return self._plequal(word2, word1, self.plural_noun)
 
     @typechecked
     def compare_verbs(self, word1: Word, word2: Word) -> Union[str, bool]:
