@@ -2321,9 +2321,6 @@ class engine:
         and prespart
 
         """
-        save_persistent_count = self.persistent_count
-
-        # Dictionary of allowed methods
         methods_dict: Dict[str, Callable] = {
             "plural": self.plural,
             "plural_adj": self.plural_adj,
@@ -2339,10 +2336,10 @@ class engine:
             "num": self.num,
         }
 
-        # Regular expression to find Python's function call syntax
         output = FUNCTION_CALL.sub(
             lambda mo: self._string_to_substitute(mo, methods_dict), text
         )
+        save_persistent_count = self.persistent_count
         self.persistent_count = save_persistent_count
         return output
 
