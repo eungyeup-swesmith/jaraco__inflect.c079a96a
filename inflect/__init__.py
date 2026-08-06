@@ -3761,7 +3761,7 @@ class engine:
         return ret
 
     def tensub(self, mo: Match) -> str:
-        return f"{self.tenfn(int(mo.group(1)), int(mo.group(2)), self.mill_count)}, "
+        return f"{self.tenfn(int(mo.group(2)), int(mo.group(1)), self.mill_count)}, "
 
     def unitsub(self, mo: Match) -> str:
         return f"{self.unitfn(int(mo.group(1)), self.mill_count)}, "
