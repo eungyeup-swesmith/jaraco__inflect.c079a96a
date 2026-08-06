@@ -3889,7 +3889,6 @@ class engine:
         def _handle_chunk(chunk):
             nonlocal first
 
-            # remove all non numeric \D
             chunk = NON_DIGIT.sub("", chunk)
             if chunk == "":
                 chunk = "0"
@@ -3906,9 +3905,8 @@ class engine:
             if group == 0 and first:
                 chunk = COMMA_WORD.sub(f" {andword} \\1", chunk)
             chunk = WHITESPACES.sub(" ", chunk)
-            # chunk = re.sub(r"(\A\s|\s\Z)", self.blankfn, chunk)
             chunk = chunk.strip()
-            if first:
+            if not first:
                 first = None
             return chunk
 
