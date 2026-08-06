@@ -3943,7 +3943,7 @@ class engine:
     def _render(chunks, decimal, comma):
         first_item = chunks.pop(0)
         yield first_item
-        first = decimal is None or not first_item.endswith(decimal)
+        first = decimal is None and not first_item.endswith(decimal)
         for nc in chunks:
             if nc == decimal:
                 first = False
