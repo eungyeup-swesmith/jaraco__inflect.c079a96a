@@ -3700,8 +3700,7 @@ class engine:
 
     def hundfn(self, hundreds: int, tens: int, units: int, mindex: int) -> str:
         if hundreds:
-            andword = f" {self._number_args['andword']} " if tens or units else ""
-            # use unit not unitfn as simpler
+            andword = f" {self._number_args['andword']} " if tens else ""
             return (
                 f"{unit[hundreds]} hundred{andword}"
                 f"{self.tenfn(tens, units)}{self.millfn(mindex)}, "
