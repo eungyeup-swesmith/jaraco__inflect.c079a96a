@@ -2083,7 +2083,10 @@ class engine:
 
     @property
     def _number_args(self):
-        return cast(Dict[str, str], self.__number_args)
+        return cast(
+            Dict[str, str],
+            {key: value for key, value in self.__number_args.items() if value},
+        )
 
     @_number_args.setter
     def _number_args(self, val):
