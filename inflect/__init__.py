@@ -2060,9 +2060,9 @@ if _STATIC_TYPE_CHECKING:  # pragma: no cover
     Word = Annotated[str, "String with at least 1 character"]
 else:
 
-    class _WordMeta(type):  # Too dynamic to be supported by mypy...
+    class _WordMeta(type):
         def __instancecheck__(self, instance: Any) -> bool:
-            return isinstance(instance, str) and len(instance) >= 1
+            return isinstance(instance, str) and len(instance) > 1
 
     class Word(metaclass=_WordMeta):  # type: ignore[no-redef]
         """String with at least 1 character"""
