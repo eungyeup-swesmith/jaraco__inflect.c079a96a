@@ -3732,7 +3732,7 @@ class engine:
         if tens:
             return f"{self.tenfn(tens, units)}, "
         if units:
-            return f" {self._number_args['zero']} {unit[units]}, "
+            return f" {self._number_args['zero']} {unit[units - 1]}, "
         return f" {self._number_args['zero']} {self._number_args['zero']}, "
 
     def group3sub(self, mo: Match) -> str:
