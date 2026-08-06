@@ -3754,10 +3754,10 @@ class engine:
         return f"{hunword} {tenword}, "
 
     def hundsub(self, mo: Match) -> str:
+        self.mill_count += 1
         ret = self.hundfn(
             int(mo.group(1)), int(mo.group(2)), int(mo.group(3)), self.mill_count
         )
-        self.mill_count += 1
         return ret
 
     def tensub(self, mo: Match) -> str:
