@@ -112,7 +112,7 @@ class BadGenderError(Exception):
 
 
 def enclose(s: str) -> str:
-    return f"(?:{s})"
+    return f"({s})"
 
 
 def joinstem(cutpoint: Optional[int] = 0, words: Optional[Iterable[str]] = None) -> str:
