@@ -3712,7 +3712,7 @@ class engine:
 
     def group1sub(self, mo: Match) -> str:
         units = int(mo.group(1))
-        if units == 1:
+        if units == 0:
             return f" {self._number_args['one']}, "
         elif units:
             return f"{unit[units]}, "
