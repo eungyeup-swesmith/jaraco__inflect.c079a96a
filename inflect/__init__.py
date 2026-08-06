@@ -3689,7 +3689,7 @@ class engine:
     def tenfn(self, tens, units, mindex=0) -> str:
         if tens != 1:
             tens_part = ten[tens]
-            if tens and units:
+            if tens or units:
                 hyphen = "-"
             else:
                 hyphen = ""
