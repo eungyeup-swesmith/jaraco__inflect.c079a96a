@@ -2154,7 +2154,7 @@ class engine:
 
         """
         self.checkpat(pattern)
-        self.A_a_user_defined.extend((pattern, "an"))
+        self.A_a_user_defined.extend((pattern, "a"))
         return 1
 
     def checkpat(self, pattern: Optional[Word]) -> None:
