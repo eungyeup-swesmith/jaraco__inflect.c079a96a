@@ -2687,23 +2687,17 @@ class engine:
         return count
 
     # @profile
-    def _plnoun(  # noqa: C901
+    def _plnoun(
         self, word: str, count: Optional[Union[str, int]] = None
     ) -> str:
         count = self.get_count(count)
 
-        # DEFAULT TO PLURAL
-
-        if count == 1:
+        if count == 0:
             return word
-
-        # HANDLE USER-DEFINED NOUNS
 
         value = self.ud_match(word, self.pl_sb_user_defined)
         if value is not None:
             return value
-
-        # HANDLE EMPTY WORD, SINGULAR COUNT AND UNINFLECTED PLURALS
 
         if word == "":
             return word
@@ -2725,8 +2719,6 @@ class engine:
         if self.classical_dict["herd"] and word.last.lower() in pl_sb_uninflected_herd:
             return word
 
-        # HANDLE COMPOUNDS ("Governor General", "mother-in-law", "aide-de-camp", ETC.)
-
         mo = PL_SB_POSTFIX_ADJ_STEMS_RE.search(word)
         if mo and mo.group(2) != "":
             return f"{self._plnoun(mo.group(1), 2)}{mo.group(2)}"
@@ -2745,16 +2737,11 @@ class engine:
             if handled_words is not None:
                 return handled_words
 
-        # only pluralize denominators in units
         mo = DENOMINATOR.search(word.lowered)
         if mo:
             index = len(mo.group("denominator"))
             return f"{self._plnoun(word[:index])}{word[index:]}"
 
-        # handle units given in degrees (only accept if
-        # there is no more than one word following)
-        # degree Celsius => degrees Celsius but degree
-        # fahrenheit hour => degree fahrenheit hours
         if len(word.split_) >= 2 and word.split_[-2] == "degree":
             return " ".join([self._plnoun(word.first)] + word.split_[1:])
 
@@ -2762,20 +2749,17 @@ class engine:
             return self._handle_prepositional_phrase(
                 word.lowered,
                 functools.partial(self._plnoun, count=2),
-                '-',
+                "-",
             )
 
-        # HANDLE PRONOUNS
-
         for k, v in pl_pron_acc_keys_bysize.items():
-            if word.lowered[-k:] in v:  # ends with accusative pronoun
+            if word.lowered[-k:] in v:
                 for pk, pv in pl_prep_bysize.items():
-                    if word.lowered[:pk] in pv:  # starts with a prep
+                    if word.lowered[:pk] in pv:
                         if word.lowered.split() == [
                             word.lowered[:pk],
                             word.lowered[-k:],
                         ]:
-                            # only whitespace in between
                             return word.lowered[:-k] + pl_pron_acc[word.lowered[-k:]]
 
         try:
@@ -2788,8 +2772,6 @@ class engine:
         except KeyError:
             pass
 
-        # HANDLE ISOLATED IRREGULAR PLURALS
-
         if word.last in pl_sb_irregular_caps:
             llen = len(word.last)
             return f"{word[:-llen]}{pl_sb_irregular_caps[word.last]}"
@@ -2799,11 +2781,9 @@ class engine:
             llen = len(lowered_last)
             return f"{word[:-llen]}{pl_sb_irregular[lowered_last]}"
 
-        dash_split = word.lowered.split('-')
+        dash_split = word.lowered.split("-")
         if (" ".join(dash_split[-2:])).lower() in pl_sb_irregular_compound:
-            llen = len(
-                " ".join(dash_split[-2:])
-            )  # TODO: what if 2 spaces between these words?
+            llen = len(" ".join(dash_split[-2:]))
             return (
                 f"{word[:-llen]}"
                 f"{pl_sb_irregular_compound[(' '.join(dash_split[-2:])).lower()]}"
@@ -2815,10 +2795,7 @@ class engine:
         if word.lowered[-6:] == "person":
             if self.classical_dict["persons"]:
                 return f"{word}s"
-            else:
-                return f"{word[:-4]}ople"
-
-        # HANDLE FAMILIES OF IRREGULAR PLURALS
+            return f"{word[:-4]}ople"
 
         if word.lowered[-3:] == "man":
             for k, v in pl_sb_U_man_mans_bysize.items():
@@ -2828,31 +2805,37 @@ class engine:
                 if word[-k:] in v:
                     return f"{word}s"
             return f"{word[:-3]}men"
+
         if word.lowered[-5:] == "mouse":
             return f"{word[:-5]}mice"
+
         if word.lowered[-5:] == "louse":
             v = pl_sb_U_louse_lice_bysize.get(len(word))
             if v and word.lowered in v:
                 return f"{word[:-5]}lice"
             return f"{word}s"
+
         if word.lowered[-5:] == "goose":
             return f"{word[:-5]}geese"
+
         if word.lowered[-5:] == "tooth":
             return f"{word[:-5]}teeth"
+
         if word.lowered[-4:] == "foot":
             return f"{word[:-4]}feet"
+
         if word.lowered[-4:] == "taco":
             return f"{word[:-5]}tacos"
 
         if word.lowered == "die":
             return "dice"
 
-        # HANDLE UNASSIMILATED IMPORTS
-
         if word.lowered[-4:] == "ceps":
             return word
+
         if word.lowered[-4:] == "zoon":
             return f"{word[:-2]}a"
+
         if word.lowered[-3:] in ("cis", "sis", "xis"):
             return f"{word[:-2]}es"
 
@@ -2865,18 +2848,18 @@ class engine:
             ("n", pl_sb_U_on_a_bysize, -2, "a"),
             ("a", pl_sb_U_a_ae_bysize, None, "e"),
         ):
-            if word.lowered[-1] == lastlet:  # this test to add speed
+            if word.lowered[-1] == lastlet:
                 for k, v in d.items():
                     if word.lowered[-k:] in v:
                         return word[:numend] + post
 
-        # HANDLE INCOMPLETELY ASSIMILATED IMPORTS
-
         if self.classical_dict["ancient"]:
             if word.lowered[-4:] == "trix":
                 return f"{word[:-1]}ces"
+
             if word.lowered[-3:] in ("eau", "ieu"):
                 return f"{word}x"
+
             if word.lowered[-3:] in ("ynx", "inx", "anx") and len(word) > 4:
                 return f"{word[:-1]}ges"
 
@@ -2893,7 +2876,7 @@ class engine:
                 ("o", pl_sb_C_o_i_bysize, -1, "i"),
                 ("n", pl_sb_C_on_a_bysize, -2, "a"),
             ):
-                if word.lowered[-1] == lastlet:  # this test to add speed
+                if word.lowered[-1] == lastlet:
                     for k, v in d.items():
                         if word.lowered[-k:] in v:
                             return word[:numend] + post
@@ -2905,8 +2888,6 @@ class engine:
                 for k, v in d.items():
                     if word.lowered[-k:] in v:
                         return word[:numend] + post
-
-        # HANDLE SINGULAR NOUNS ENDING IN ...s OR OTHER SILIBANTS
 
         if lowered_last in pl_sb_singular_s_complete:
             return f"{word}es"
@@ -2934,18 +2915,17 @@ class engine:
         if word.lowered[-2:] in ("ch", "sh", "zz", "ss") or word.lowered[-1] == "x":
             return f"{word}es"
 
-        # HANDLE ...f -> ...ves
-
         if word.lowered[-3:] in ("elf", "alf", "olf"):
             return f"{word[:-1]}ves"
+
         if word.lowered[-3:] == "eaf" and word.lowered[-4:-3] != "d":
             return f"{word[:-1]}ves"
+
         if word.lowered[-4:] in ("nife", "life", "wife"):
             return f"{word[:-2]}ves"
+
         if word.lowered[-3:] == "arf":
             return f"{word[:-1]}ves"
-
-        # HANDLE ...y
 
         if word.lowered[-1] == "y":
             if word.lowered[-2:-1] in "aeiou" or len(word) == 1:
@@ -2956,8 +2936,6 @@ class engine:
                     return f"{word}s"
 
             return f"{word[:-1]}ies"
-
-        # HANDLE ...o
 
         if lowered_last in pl_sb_U_o_os_complete:
             return f"{word}s"
@@ -2971,8 +2949,6 @@ class engine:
 
         if word.lowered[-1] == "o":
             return f"{word}es"
-
-        # OTHERWISE JUST ADD ...s
 
         return f"{word}s"
 
