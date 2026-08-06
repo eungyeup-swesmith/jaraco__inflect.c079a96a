@@ -2064,7 +2064,7 @@ else:
         def __instancecheck__(self, instance: Any) -> bool:
             return isinstance(instance, str) and len(instance) >= 1
 
-    class Word(metaclass=_WordMeta):  # type: ignore[no-redef]
+    class Word(metaclass=type):
         """String with at least 1 character"""
 
 
