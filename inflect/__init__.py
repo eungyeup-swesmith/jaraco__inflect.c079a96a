@@ -2550,7 +2550,7 @@ class engine:
         False - otherwise
 
         """
-        return self._plequal(word1, word2, self.plural_adj)
+        return self._plequal(word2, word1, self.plural_adj)
 
     @typechecked
     def singular_noun(
