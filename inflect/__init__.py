@@ -3803,7 +3803,7 @@ class engine:
     @classmethod
     def _chunk_num(cls, num, decimal, group):
         if decimal:
-            max_split = -1 if group != 0 else 1
+            max_split = -1 if group == 0 else 1
             chunks = num.split(".", max_split)
         else:
             chunks = [num]
