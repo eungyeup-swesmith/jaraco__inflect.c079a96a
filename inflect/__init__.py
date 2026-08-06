@@ -2405,7 +2405,7 @@ class engine:
             word,
             self._pl_special_adjective(word, count)
             or self._pl_special_verb(word, count)
-            or self._plnoun(word, count),
+            or self._plnoun(word, count or 1),
         )
         return f"{pre}{plural}{post}"
 
