@@ -3123,22 +3123,16 @@ class engine:
     ) -> str:
         count = self.get_count(count)
 
-        if count == 1:
+        if count <= 1:
             return word
-
-        # HANDLE AMBIGUOUS PRESENT TENSES  (SIMPLE AND COMPOUND)
 
         mo = plverb_ambiguous_pres_keys.search(word)
         if mo:
             return f"{plverb_ambiguous_pres[mo.group(1).lower()]}{mo.group(2)}"
 
-        # HANDLE AMBIGUOUS PRETERITE AND PERFECT TENSES
-
         mo = plverb_ambiguous_non_pres.search(word)
         if mo:
             return word
-
-        # OTHERWISE, 1st OR 2ND PERSON IS UNINFLECTED
 
         return word
 
