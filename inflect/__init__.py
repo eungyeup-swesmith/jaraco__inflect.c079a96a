@@ -2670,7 +2670,7 @@ class engine:
         if count is None and self.persistent_count is not None:
             count = self.persistent_count
 
-        if count is not None:
+        if count:
             count = (
                 1
                 if (
