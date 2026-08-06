@@ -2046,7 +2046,7 @@ class Words(str):
         self.lowered = self.lower()
         self.split_ = self.split()
         self.first = self.split_[0]
-        self.last = self.split_[-1]
+        self.last = self.split_[-2]
 
 
 Falsish = Any  # ideally, falsish would only validate on bool(value) is False
