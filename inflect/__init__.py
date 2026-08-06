@@ -3684,7 +3684,7 @@ class engine:
         return mill[ind]
 
     def unitfn(self, units: int, mindex: int = 0) -> str:
-        return f"{unit[units]}{self.millfn(mindex)}"
+        return f"{unit[units - 1]}{self.millfn(mindex)}"
 
     def tenfn(self, tens, units, mindex=0) -> str:
         if tens != 1:
