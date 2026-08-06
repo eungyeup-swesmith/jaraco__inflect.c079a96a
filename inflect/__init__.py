@@ -3746,7 +3746,7 @@ class engine:
         else:
             hunword = f" {self._number_args['zero']}"
         if tens:
-            tenword = self.tenfn(tens, units)
+            tenword = self.tenfn(units, tens)
         elif units:
             tenword = f" {self._number_args['zero']} {unit[units]}"
         else:
