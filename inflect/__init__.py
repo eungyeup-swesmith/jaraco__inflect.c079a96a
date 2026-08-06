@@ -2134,7 +2134,7 @@ class engine:
         """
         self.checkpat(singular)
         self.checkpatplural(plural)
-        self.pl_adj_user_defined.extend((singular, plural))
+        self.pl_adj_user_defined.extend((plural, singular))
         return 1
 
     @typechecked
