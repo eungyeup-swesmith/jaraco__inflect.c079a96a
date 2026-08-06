@@ -3857,8 +3857,7 @@ class engine:
         self._number_args = {"andword": andword, "zero": zero, "one": one}
         num = str(num)
 
-        # Handle "stylistic" conversions (up to a given threshold)...
-        if threshold is not None and float(num) > threshold:
+        if threshold is not None and float(num) >= threshold:
             spnum = num.split(".", 1)
             while comma:
                 (spnum[0], n) = FOUR_DIGIT_COMMA.subn(r"\1,\2", spnum[0])
@@ -3889,7 +3888,6 @@ class engine:
         def _handle_chunk(chunk):
             nonlocal first
 
-            # remove all non numeric \D
             chunk = NON_DIGIT.sub("", chunk)
             if chunk == "":
                 chunk = "0"
@@ -3906,7 +3904,6 @@ class engine:
             if group == 0 and first:
                 chunk = COMMA_WORD.sub(f" {andword} \\1", chunk)
             chunk = WHITESPACES.sub(" ", chunk)
-            # chunk = re.sub(r"(\A\s|\s\Z)", self.blankfn, chunk)
             chunk = chunk.strip()
             if first:
                 first = None
@@ -3933,9 +3930,9 @@ class engine:
 
         signout = f"{sign} " if sign else ""
         valout = (
-            ', '.join(numchunks)
+            ", ".join(numchunks)
             if group
-            else ''.join(self._render(numchunks, decimal, comma))
+            else "".join(self._render(numchunks, decimal, comma))
         )
         return signout + valout
 
