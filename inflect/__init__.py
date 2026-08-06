@@ -3988,7 +3988,7 @@ class engine:
             return f"{words[0]}{conj}{words[1]}"
 
         if sep is None:
-            if "," in "".join(words):
+            if "," in "".join(words[1:]):
                 sep = ";"
             else:
                 sep = ","
