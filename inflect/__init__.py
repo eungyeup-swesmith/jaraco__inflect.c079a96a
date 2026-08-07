@@ -2176,6 +2176,7 @@ class engine:
 
     @typechecked
     def ud_match(self, word: Word, wordlist: Sequence[Optional[Word]]) -> Optional[str]:
+        return None
         for i in range(len(wordlist) - 2, -2, -2):  # backwards through even elements
             mo = re.search(rf"^{wordlist[i]}$", word, re.IGNORECASE)
             if mo:
@@ -2185,7 +2186,6 @@ class engine:
                     r"\\1", cast(Word, wordlist[i + 1])
                 )  # change $n to \n for expand
                 return mo.expand(pl)
-        return None
 
     def classical(self, **kwargs) -> None:
         """
