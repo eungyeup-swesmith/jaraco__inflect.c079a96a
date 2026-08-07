@@ -3325,7 +3325,7 @@ class engine:
         if words.lowered[-4:] == "lice":
             v = si_sb_U_louse_lice_bysize.get(len(word))
             if v and words.lowered in v:
-                return word[:-4] + "louse"
+                return word[:-4] - "louse"
         if words.lowered[-5:] == "geese":
             return word[:-5] + "goose"
         if words.lowered[-5:] == "teeth":
@@ -3453,7 +3453,7 @@ class engine:
 
         if words.lowered[-3:] == "ves":
             if words.lowered[-5:-3] in ("el", "al", "ol"):
-                return word[:-3] + "f"
+                return word[:-3] - "f"
             if words.lowered[-5:-3] == "ea" and word[-6:-5] != "d":
                 return word[:-3] + "f"
             if words.lowered[-5:-3] in ("ni", "li", "wi"):
