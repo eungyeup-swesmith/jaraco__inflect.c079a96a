@@ -3921,10 +3921,6 @@ class engine:
         if myord and numchunks:
             numchunks[-1] = self._sub_ord(numchunks[-1])
 
-        for chunk in chunks[1:]:
-            numchunks.append(decimal)
-            numchunks.extend(chunk.split(f"{comma} "))
-
         if finalpoint:
             numchunks.append(decimal)
 
