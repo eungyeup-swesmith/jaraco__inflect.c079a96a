@@ -3246,13 +3246,6 @@ class engine:
             return self._handle_prepositional_phrase(
                 words.lowered,
                 functools.partial(self._sinoun, count=1, gender=gender),
-                ' ',
-            )
-
-        with contextlib.suppress(ValueError):
-            return self._handle_prepositional_phrase(
-                words.lowered,
-                functools.partial(self._sinoun, count=1, gender=gender),
                 '-',
             )
 
@@ -3273,11 +3266,6 @@ class engine:
 
         try:
             return get_si_pron("nom", words.lowered, gender)
-        except KeyError:
-            pass
-
-        try:
-            return get_si_pron("acc", words.lowered, gender)
         except KeyError:
             pass
 
