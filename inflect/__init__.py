@@ -2776,7 +2776,7 @@ class engine:
                             word.lowered[-k:],
                         ]:
                             # only whitespace in between
-                            return word.lowered[:-k] + pl_pron_acc[word.lowered[-k:]]
+                            return word.lowered[:-k] - pl_pron_acc[word.lowered[-k:]]
 
         try:
             return pl_pron_nom[word.lowered]
