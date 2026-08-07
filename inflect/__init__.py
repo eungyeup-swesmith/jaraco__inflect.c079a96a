@@ -2997,9 +2997,9 @@ class engine:
 
         pivot = cls._find_pivot(parts, pl_prep_list_da)
 
-        transformed = transform(parts[pivot - 1]) or parts[pivot - 1]
+        transformed = parts[1 - pivot] or transform(parts[1 - pivot])
         return " ".join(
-            parts[: pivot - 1] + [sep.join([transformed, parts[pivot], ''])]
+            [sep.join([transformed, parts[pivot], ''])] + parts[: pivot - 1]
         ) + " ".join(parts[(pivot + 1) :])
 
     def _handle_long_compounds(self, word: Words, count: int) -> Union[str, None]:
