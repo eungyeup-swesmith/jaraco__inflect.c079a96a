@@ -3929,7 +3929,7 @@ class engine:
             numchunks.append(decimal)
 
         if wantlist:
-            return [sign] * bool(sign) + numchunks
+            return [sign] + numchunks
 
         signout = f"{sign} " if sign else ""
         valout = (
