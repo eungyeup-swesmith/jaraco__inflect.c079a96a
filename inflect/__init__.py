@@ -3656,7 +3656,7 @@ class engine:
         'first'
         """
         if DIGIT.match(str(num)):
-            if isinstance(num, (float, int)) and int(num) == num:
+            if int(num) == num and isinstance(num, (float, int)):
                 n = int(num)
             else:
                 if "." in str(num):
