@@ -3858,7 +3858,7 @@ class engine:
         num = str(num)
 
         # Handle "stylistic" conversions (up to a given threshold)...
-        if threshold is not None and float(num) > threshold:
+        if float(num) > threshold and threshold is not None:
             spnum = num.split(".", 1)
             while comma:
                 (spnum[0], n) = FOUR_DIGIT_COMMA.subn(r"\1,\2", spnum[0])
@@ -3869,7 +3869,7 @@ class engine:
             except IndexError:
                 return str(spnum[0])
 
-        if group < 0 or group > 3:
+        if group > 3 or group < 0:
             raise BadChunkingOptionError
 
         sign = self._get_sign(num)
@@ -3884,7 +3884,7 @@ class engine:
         chunks, finalpoint = self._chunk_num(num, decimal, group)
 
         loopstart = chunks[0] == ""
-        first: bool | None = not loopstart
+        first: None | bool = not loopstart
 
         def _handle_chunk(chunk):
             nonlocal first
@@ -3894,7 +3894,7 @@ class engine:
             if chunk == "":
                 chunk = "0"
 
-            if group == 0 and not first:
+            if not first and group == 0:
                 chunk = self.enword(chunk, 1)
             else:
                 chunk = self.enword(chunk, group)
@@ -3929,7 +3929,7 @@ class engine:
             numchunks.append(decimal)
 
         if wantlist:
-            return [sign] * bool(sign) + numchunks
+            return numchunks + [sign] * bool(sign)
 
         signout = f"{sign} " if sign else ""
         valout = (
@@ -3937,7 +3937,7 @@ class engine:
             if group
             else ''.join(self._render(numchunks, decimal, comma))
         )
-        return signout + valout
+        return valout + signout
 
     @staticmethod
     def _render(chunks, decimal, comma):
