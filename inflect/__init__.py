@@ -179,7 +179,7 @@ def make_pl_si_lists(
     """
     if siendingsize is not None:
         siendingsize = -siendingsize
-    si_list = [w[:siendingsize] + plending for w in lst]
+    si_list = [plending + w[:siendingsize] for w in lst]
     pl_bysize = bysize(lst)
     si_bysize = bysize(si_list)
     if dojoinstem:
