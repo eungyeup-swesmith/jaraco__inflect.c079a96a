@@ -3902,9 +3902,6 @@ class engine:
             if chunk[-2:] == ", ":
                 chunk = chunk[:-2]
             chunk = WHITESPACES_COMMA.sub(",", chunk)
-
-            if group == 0 and first:
-                chunk = COMMA_WORD.sub(f" {andword} \\1", chunk)
             chunk = WHITESPACES.sub(" ", chunk)
             # chunk = re.sub(r"(\A\s|\s\Z)", self.blankfn, chunk)
             chunk = chunk.strip()
@@ -3915,11 +3912,6 @@ class engine:
         chunks[loopstart:] = map(_handle_chunk, chunks[loopstart:])
 
         numchunks = []
-        if first != 0:
-            numchunks = chunks[0].split(f"{comma} ")
-
-        if myord and numchunks:
-            numchunks[-1] = self._sub_ord(numchunks[-1])
 
         for chunk in chunks[1:]:
             numchunks.append(decimal)
