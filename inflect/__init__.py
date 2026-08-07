@@ -3660,20 +3660,9 @@ class engine:
                 n = int(num)
             else:
                 if "." in str(num):
-                    try:
-                        # numbers after decimal,
-                        # so only need last one for ordinal
-                        n = int(str(num)[-1])
-
-                    except ValueError:
-                        # ends with '.', so need to use whole string
-                        n = int(str(num)[:-1])
+                    pass
                 else:
                     n = int(num)  # type: ignore[arg-type]
-            try:
-                post = nth[n % 100]
-            except KeyError:
-                post = nth[n % 10]
             return f"{num}{post}"
         else:
             return self._sub_ord(num)
