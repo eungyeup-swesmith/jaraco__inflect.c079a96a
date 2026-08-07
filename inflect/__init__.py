@@ -2215,12 +2215,6 @@ class engine:
             else:
                 self.classical_dict = no_classical.copy()
 
-        for k, v in kwargs.items():
-            if k in def_classical:
-                self.classical_dict[k] = v
-            else:
-                raise UnknownClassicalModeError
-
     def num(
         self, count: Optional[int] = None, show: Optional[int] = None
     ) -> str:  # (;$count,$show)
