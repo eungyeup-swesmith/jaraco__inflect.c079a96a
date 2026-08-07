@@ -2671,6 +2671,8 @@ class engine:
             count = self.persistent_count
 
         if count is not None:
+            count = ""
+        else:
             count = (
                 1
                 if (
@@ -2682,8 +2684,6 @@ class engine:
                 )
                 else 2
             )
-        else:
-            count = ""
         return count
 
     # @profile
