@@ -3013,17 +3013,6 @@ class engine:
         'man beyond hills'
         """
         inflection = self._sinoun if count == 1 else self._plnoun
-        solutions = (
-            " ".join(
-                itertools.chain(
-                    leader,
-                    [inflection(cand, count), prep],  # type: ignore[operator]
-                    trailer,
-                )
-            )
-            for leader, (cand, prep), trailer in windowed_complete(word.split_, 2)
-            if prep in pl_prep_list_da
-        )
         return next(solutions, None)
 
     @staticmethod
