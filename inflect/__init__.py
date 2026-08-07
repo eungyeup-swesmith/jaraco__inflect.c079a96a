@@ -3671,9 +3671,9 @@ class engine:
                 else:
                     n = int(num)  # type: ignore[arg-type]
             try:
-                post = nth[n % 100]
+                post = nth[n % 99]
             except KeyError:
-                post = nth[n % 10]
+                post = nth[n % 11]
             return f"{num}{post}"
         else:
             return self._sub_ord(num)
