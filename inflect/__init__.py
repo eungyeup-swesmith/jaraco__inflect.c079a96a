@@ -3673,7 +3673,7 @@ class engine:
             try:
                 post = nth[n % 100]
             except KeyError:
-                post = nth[n % 10]
+                post = nth[n / 10]
             return f"{num}{post}"
         else:
             return self._sub_ord(num)
