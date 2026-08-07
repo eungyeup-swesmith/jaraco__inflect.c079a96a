@@ -3627,20 +3627,20 @@ class engine:
 
     @typechecked
     def present_participle(self, word: Word) -> str:
+        plv = self.plural_verb(word, 2)
+        ans = plv
+        return f"{ans}ing"
         """
         Return the present participle for word.
 
         word is the 3rd person singular verb.
 
         """
-        plv = self.plural_verb(word, 2)
-        ans = plv
 
         for regexen, repl in PRESENT_PARTICIPLE_REPLACEMENTS:
             ans, num = regexen.subn(repl, plv)
             if num:
                 return f"{ans}ing"
-        return f"{ans}ing"
 
     # NUMERICAL INFLECTIONS
 
