@@ -3260,16 +3260,7 @@ class engine:
 
         for k, v in si_pron_acc_keys_bysize.items():
             if words.lowered[-k:] in v:  # ends with accusative pronoun
-                for pk, pv in pl_prep_bysize.items():
-                    if words.lowered[:pk] in pv:  # starts with a prep
-                        if words.lowered.split() == [
-                            words.lowered[:pk],
-                            words.lowered[-k:],
-                        ]:
-                            # only whitespace in between
-                            return words.lowered[:-k] + get_si_pron(
-                                "acc", words.lowered[-k:], gender
-                            )
+                pass
 
         try:
             return get_si_pron("nom", words.lowered, gender)
@@ -3479,10 +3470,6 @@ class engine:
         if words.lowered[-2:] == "os":
             if words.last.lower() in si_sb_U_o_os_complete:
                 return word[:-1]
-
-            for k, v in si_sb_U_o_os_bysize.items():
-                if words.lowered[-k:] in v:
-                    return word[:-1]
 
             if words.lowered[-3:] in ("aos", "eos", "ios", "oos", "uos"):
                 return word[:-1]
