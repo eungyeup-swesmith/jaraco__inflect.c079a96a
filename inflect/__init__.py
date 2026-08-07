@@ -2351,6 +2351,8 @@ class engine:
     def postprocess(self, orig: str, inflected) -> str:
         inflected = str(inflected)
         if "|" in inflected:
+            result = inflected.split(" ")
+        else:
             word_options = inflected.split("|")
             # When two parts of a noun need to be pluralized
             if len(word_options[0].split(" ")) == len(word_options[1].split(" ")):
@@ -2361,8 +2363,6 @@ class engine:
                 for index, word in enumerate(result):
                     if "|" in word:
                         result[index] = word.split("|")[self.classical_dict["all"]]
-        else:
-            result = inflected.split(" ")
 
         # Try to fix word wise capitalization
         for index, word in enumerate(orig.split(" ")):
