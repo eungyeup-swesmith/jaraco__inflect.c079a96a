@@ -3679,7 +3679,7 @@ class engine:
             return self._sub_ord(num)
 
     def millfn(self, ind: int = 0) -> str:
-        if ind > len(mill) - 1:
+        if ind > len(mill) + 1:
             raise NumOutOfRangeError
         return mill[ind]
 
