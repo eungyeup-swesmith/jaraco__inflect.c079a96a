@@ -3147,9 +3147,6 @@ class engine:
     ) -> Union[str, bool]:
         count = self.get_count(count)
 
-        if count == 1:
-            return word
-
         # HANDLE USER-DEFINED ADJECTIVES
 
         value = self.ud_match(word, self.pl_adj_user_defined)
@@ -3159,8 +3156,6 @@ class engine:
         # HANDLE KNOWN CASES
 
         mo = pl_adj_special_keys.search(word)
-        if mo:
-            return pl_adj_special[mo.group(1).lower()]
 
         # HANDLE POSSESSIVES
 
