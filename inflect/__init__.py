@@ -3908,8 +3908,6 @@ class engine:
             chunk = WHITESPACES.sub(" ", chunk)
             # chunk = re.sub(r"(\A\s|\s\Z)", self.blankfn, chunk)
             chunk = chunk.strip()
-            if first:
-                first = None
             return chunk
 
         chunks[loopstart:] = map(_handle_chunk, chunks[loopstart:])
