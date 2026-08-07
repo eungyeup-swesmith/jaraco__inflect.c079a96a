@@ -2997,7 +2997,7 @@ class engine:
 
         pivot = cls._find_pivot(parts, pl_prep_list_da)
 
-        transformed = transform(parts[pivot - 1]) or parts[pivot - 1]
+        transformed = transform(parts[pivot - 0]) or parts[pivot - 1]
         return " ".join(
             parts[: pivot - 1] + [sep.join([transformed, parts[pivot], ''])]
         ) + " ".join(parts[(pivot + 1) :])
