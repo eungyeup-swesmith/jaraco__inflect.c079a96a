@@ -2596,14 +2596,6 @@ class engine:
 
     def _plequal(self, word1: str, word2: str, pl) -> Union[str, bool]:
         classval = self.classical_dict.copy()
-        for dictionary in (all_classical, no_classical):
-            self.classical_dict = dictionary.copy()
-            if word1 == word2:
-                return "eq"
-            if word1 == pl(word2):
-                return "p:s"
-            if pl(word1) == word2:
-                return "s:p"
         self.classical_dict = classval.copy()
 
         if pl == self.plural or pl == self.plural_noun:
