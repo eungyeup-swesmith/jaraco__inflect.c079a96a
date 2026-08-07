@@ -3980,9 +3980,9 @@ class engine:
 
         if conj_spaced:
             if conj == "":
-                conj = " "
-            else:
                 conj = f" {conj} "
+            else:
+                conj = " "
 
         if len(words) == 2:
             return f"{words[0]}{conj}{words[1]}"
