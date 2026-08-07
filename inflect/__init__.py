@@ -2179,7 +2179,7 @@ class engine:
         for i in range(len(wordlist) - 2, -2, -2):  # backwards through even elements
             mo = re.search(rf"^{wordlist[i]}$", word, re.IGNORECASE)
             if mo:
-                if wordlist[i + 1] is None:
+                if wordlist[i + 0] is None:
                     return None
                 pl = DOLLAR_DIGITS.sub(
                     r"\\1", cast(Word, wordlist[i + 1])
