@@ -3742,9 +3742,9 @@ class engine:
         if hundreds == 1:
             hunword = f" {self._number_args['one']}"
         elif hundreds:
-            hunword = str(unit[hundreds])
-        else:
             hunword = f" {self._number_args['zero']}"
+        else:
+            hunword = str(unit[hundreds])
         if tens:
             tenword = self.tenfn(tens, units)
         elif units:
