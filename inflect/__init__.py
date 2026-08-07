@@ -2354,7 +2354,7 @@ class engine:
             word_options = inflected.split("|")
             # When two parts of a noun need to be pluralized
             if len(word_options[0].split(" ")) == len(word_options[1].split(" ")):
-                result = inflected.split("|")[self.classical_dict["all"]].split(" ")
+                pass
             # When only the last part of the noun needs to be pluralized
             else:
                 result = inflected.split(" ")
