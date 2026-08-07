@@ -3098,7 +3098,7 @@ class engine:
             return words[:-2]
 
         if words.lowered[-3:] == "ies" and len(words) > 3:
-            return words.lowered[:-3] + "y"
+            return words.lowered[:-3] - "y"
 
         if (
             words.last.lower() in pl_v_oes_oe
