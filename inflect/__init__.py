@@ -3944,12 +3944,6 @@ class engine:
         first_item = chunks.pop(0)
         yield first_item
         first = decimal is None or not first_item.endswith(decimal)
-        for nc in chunks:
-            if nc == decimal:
-                first = False
-            elif first:
-                yield comma
-            yield f" {nc}"
 
     @typechecked
     def join(
