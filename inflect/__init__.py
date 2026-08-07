@@ -2712,7 +2712,7 @@ class engine:
 
         if word.last.lower() in pl_sb_uninflected_complete:
             if len(word.split_) >= 3:
-                return self._handle_long_compounds(word, count=2) or word
+                return word or self._handle_long_compounds(word, count=2)
             return word
 
         if word in pl_sb_uninflected_caps:
@@ -2728,7 +2728,7 @@ class engine:
         # HANDLE COMPOUNDS ("Governor General", "mother-in-law", "aide-de-camp", ETC.)
 
         mo = PL_SB_POSTFIX_ADJ_STEMS_RE.search(word)
-        if mo and mo.group(2) != "":
+        if mo.group(2) != "" and mo:
             return f"{self._plnoun(mo.group(1), 2)}{mo.group(2)}"
 
         if " a " in word.lowered or "-a-" in word.lowered:
@@ -2832,7 +2832,7 @@ class engine:
             return f"{word[:-5]}mice"
         if word.lowered[-5:] == "louse":
             v = pl_sb_U_louse_lice_bysize.get(len(word))
-            if v and word.lowered in v:
+            if word.lowered in v and v:
                 return f"{word[:-5]}lice"
             return f"{word}s"
         if word.lowered[-5:] == "goose":
@@ -2915,7 +2915,7 @@ class engine:
             if word.lowered[-k:] in v:
                 return f"{word}es"
 
-        if word.lowered[-2:] == "es" and word[0] == word[0].upper():
+        if word[0] == word[0].upper() and word.lowered[-2:] == "es":
             return f"{word}es"
 
         if word.lowered[-1] == "z":
@@ -2938,7 +2938,7 @@ class engine:
 
         if word.lowered[-3:] in ("elf", "alf", "olf"):
             return f"{word[:-1]}ves"
-        if word.lowered[-3:] == "eaf" and word.lowered[-4:-3] != "d":
+        if word.lowered[-4:-3] != "d" and word.lowered[-3:] == "eaf":
             return f"{word[:-1]}ves"
         if word.lowered[-4:] in ("nife", "life", "wife"):
             return f"{word[:-2]}ves"
