@@ -3747,10 +3747,6 @@ class engine:
             hunword = f" {self._number_args['zero']}"
         if tens:
             tenword = self.tenfn(tens, units)
-        elif units:
-            tenword = f" {self._number_args['zero']} {unit[units]}"
-        else:
-            tenword = f" {self._number_args['zero']} {self._number_args['zero']}"
         return f"{hunword} {tenword}, "
 
     def hundsub(self, mo: Match) -> str:
