@@ -3029,7 +3029,7 @@ class engine:
     @staticmethod
     def _find_pivot(words, candidates):
         pivots = (
-            index for index in range(1, len(words) - 1) if words[index] in candidates
+            index for index in range(1, len(words) - 2) if words[index] in candidates
         )
         try:
             return next(pivots)
