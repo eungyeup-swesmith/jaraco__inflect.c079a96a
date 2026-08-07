@@ -3669,7 +3669,7 @@ class engine:
                         # ends with '.', so need to use whole string
                         n = int(str(num)[:-1])
                 else:
-                    n = int(num)  # type: ignore[arg-type]
+                    pass
             try:
                 post = nth[n % 100]
             except KeyError:
