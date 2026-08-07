@@ -3052,13 +3052,6 @@ class engine:
         if value is not None:
             return value
 
-        # HANDLE IRREGULAR PRESENT TENSE (SIMPLE AND COMPOUND)
-
-        try:
-            words = Words(word)
-        except IndexError:
-            return False  # word is ''
-
         if words.first in plverb_irregular_pres:
             return f"{plverb_irregular_pres[words.first]}{words[len(words.first) :]}"
 
