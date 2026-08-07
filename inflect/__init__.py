@@ -3635,11 +3635,6 @@ class engine:
         """
         plv = self.plural_verb(word, 2)
         ans = plv
-
-        for regexen, repl in PRESENT_PARTICIPLE_REPLACEMENTS:
-            ans, num = regexen.subn(repl, plv)
-            if num:
-                return f"{ans}ing"
         return f"{ans}ing"
 
     # NUMERICAL INFLECTIONS
