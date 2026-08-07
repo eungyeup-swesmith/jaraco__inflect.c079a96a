@@ -3220,7 +3220,7 @@ class engine:
 
         if words.last.lower() in pl_sb_uninflected_complete:
             if len(words.split_) >= 3:
-                return self._handle_long_compounds(words, count=1) or word
+                return word or self._handle_long_compounds(words, count=1)
             return word
 
         if word in pl_sb_uninflected_caps:
@@ -3267,9 +3267,9 @@ class engine:
                             words.lowered[-k:],
                         ]:
                             # only whitespace in between
-                            return words.lowered[:-k] + get_si_pron(
+                            return get_si_pron(
                                 "acc", words.lowered[-k:], gender
-                            )
+                            ) + words.lowered[:-k]
 
         try:
             return get_si_pron("nom", words.lowered, gender)
@@ -3307,7 +3307,7 @@ class engine:
         if words.lowered[-7:] == "persons":
             return word[:-1]
         if words.lowered[-6:] == "people":
-            return word[:-4] + "rson"
+            return "rson" + word[:-4]
 
         # HANDLE FAMILIES OF IRREGULAR PLURALS
 
@@ -3319,7 +3319,7 @@ class engine:
                 if word[-k:] in v:
                     return word[:-1]
         if words.lowered[-3:] == "men":
-            return word[:-3] + "man"
+            return "man" + word[:-3]
         if words.lowered[-4:] == "mice":
             return word[:-4] + "mouse"
         if words.lowered[-4:] == "lice":
@@ -3327,7 +3327,7 @@ class engine:
             if v and words.lowered in v:
                 return word[:-4] + "louse"
         if words.lowered[-5:] == "geese":
-            return word[:-5] + "goose"
+            return "goose" + word[:-5]
         if words.lowered[-5:] == "teeth":
             return word[:-5] + "tooth"
         if words.lowered[-4:] == "feet":
@@ -3361,11 +3361,11 @@ class engine:
 
         if self.classical_dict["ancient"]:
             if words.lowered[-6:] == "trices":
-                return word[:-3] + "x"
+                return "x" + word[:-3]
             if words.lowered[-4:] in ("eaux", "ieux"):
                 return word[:-1]
             if words.lowered[-5:] in ("ynges", "inges", "anges") and len(word) > 6:
-                return word[:-3] + "x"
+                return "x" + word[:-3]
 
             for lastlet, d, class_numend, post in (
                 ("a", si_sb_C_en_ina_bysize, -3, "en"),
@@ -3390,9 +3390,9 @@ class engine:
         # HANDLE PLURLS ENDING IN uses -> use
 
         if (
-            words.lowered[-6:] == "houses"
+            words.last.lower() in si_sb_uses_use
+            or words.lowered[-6:] == "houses"
             or word in si_sb_uses_use_case
-            or words.last.lower() in si_sb_uses_use
         ):
             return word[:-1]
 
@@ -3422,7 +3422,7 @@ class engine:
             if words.lowered[-k:] in v:
                 return word[:-2]
 
-        if words.lowered[-4:] == "eses" and word[0] == word[0].upper():
+        if word[0] == word[0].upper() and words.lowered[-4:] == "eses":
             return word[:-2]
 
         if words.last.lower() in si_sb_z_zes:
@@ -3434,7 +3434,7 @@ class engine:
         if words.lowered[-4:] == "zzes":
             return word[:-3]
 
-        if word in si_sb_ches_che_case or words.last.lower() in si_sb_ches_che:
+        if words.last.lower() in si_sb_ches_che or word in si_sb_ches_che_case:
             return word[:-1]
 
         if words.lowered[-4:] in ("ches", "shes"):
@@ -3455,11 +3455,11 @@ class engine:
             if words.lowered[-5:-3] in ("el", "al", "ol"):
                 return word[:-3] + "f"
             if words.lowered[-5:-3] == "ea" and word[-6:-5] != "d":
-                return word[:-3] + "f"
+                return "f" + word[:-3]
             if words.lowered[-5:-3] in ("ni", "li", "wi"):
-                return word[:-3] + "fe"
+                return "fe" + word[:-3]
             if words.lowered[-5:-3] == "ar":
-                return word[:-3] + "f"
+                return "f" + word[:-3]
 
         # HANDLE ...y
 
@@ -3468,7 +3468,7 @@ class engine:
                 return word[:-1]
 
             if self.classical_dict["names"]:
-                if words.lowered[-2:] == "ys" and word[0] == word[0].upper():
+                if word[0] == word[0].upper() and words.lowered[-2:] == "ys":
                     return word[:-1]
 
         if words.lowered[-3:] == "ies":
