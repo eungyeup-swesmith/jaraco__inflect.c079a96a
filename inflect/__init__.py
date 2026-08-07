@@ -3694,7 +3694,6 @@ class engine:
             else:
                 hyphen = ""
             unit_part = unit[units]
-            mill_part = self.millfn(mindex)
             return f"{tens_part}{hyphen}{unit_part}{mill_part}"
         return f"{teen[units]}{mill[mindex]}"
 
